@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  forensics:
+    build: .
+    network_mode: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./captures:/app/captures
+      - ./reports:/app/reports
